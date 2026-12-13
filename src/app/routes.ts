@@ -6,16 +6,21 @@ import { Notes } from "./pages/Notes";
 import { Reading } from "./pages/Reading";
 import { Blog } from "./pages/Blog";
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      Component: Layout,
+      children: [
+        { index: true, Component: Dashboard },
+        { path: "tasks", Component: Tasks },
+        { path: "notes", Component: Notes },
+        { path: "reading", Component: Reading },
+        { path: "blog", Component: Blog },
+      ],
+    },
+  ],
   {
-    path: "/",
-    Component: Layout,
-    children: [
-      { index: true, Component: Dashboard },
-      { path: "tasks", Component: Tasks },
-      { path: "notes", Component: Notes },
-      { path: "reading", Component: Reading },
-      { path: "blog", Component: Blog },
-    ],
+    basename: "/WorkStream-Manager",
   },
-]);
+);
